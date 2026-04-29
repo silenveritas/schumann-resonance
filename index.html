@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Schumann Resonance Live Indonesia</title>
+    <meta name="theme-color" content="#081018" />
+    <meta
+      name="description"
+      content="Pantau grafik Schumann Resonance live dalam bahasa Indonesia dengan ringkasan harian, status sumber, dan penjelasan yang mudah dipahami."
+    />
+    <meta property="og:title" content="Schumann Resonance Live Indonesia" />
+    <meta
+      property="og:description"
+      content="Dashboard statis berbahasa Indonesia untuk memantau spectrogram Schumann Resonance secara live."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="id_ID" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg" />
+    <link rel="manifest" href="./site.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./src/styles/main.css?v=20260414b" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="hero">
+        <div class="hero-copy-block">
+          <p class="eyebrow">Monitor Elektromagnetik Bumi by silenveritas</p>
+          <h1>Schumann Resonance Live Indonesia</h1>
+          <p class="hero-copy">
+            Pantau spectrogram Schumann Resonance secara live dengan penjelasan
+            yang ringkas, informatif, dan mudah dibaca.
+          </p>
+        </div>
+
+        <div class="hero-meta">
+          <div class="hero-localtime">
+            <span id="hero-date">Memuat tanggal Indonesia...</span>
+            <strong id="hero-clock">--.--.-- WIB</strong>
+          </div>
+          <div class="hero-status">
+            <span id="last-updated" class="status-meta">Belum ada pembaruan</span>
+            <span id="feed-status" class="status-badge status-idle">Menunggu</span>
+          </div>
+
+          <div class="hero-actions">
+            <button id="refresh-button" type="button">Muat Ulang</button>
+            <a id="source-link" href="#" target="_blank" rel="noreferrer">Lihat Sumber</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="live-metrics-grid">
+        <article class="metric-live-card metric-energy">
+          <div class="metric-live-head">
+            <span class="metric-live-kicker">Energy</span>
+            <div class="metric-help-wrap">
+              <button
+                type="button"
+                class="metric-help-button"
+                aria-label="Cara hitung skor energi"
+                aria-describedby="energy-score-tooltip"
+              >
+                ?
+              </button>
+              <div id="energy-score-tooltip" class="metric-tooltip" role="tooltip">
+                Skor energi dihitung otomatis dari analisa visual spectrogram 24 jam,
+                dominasi area terang dan white-out, lalu diperhalus dengan Kp-index
+                dan GOES X-ray. Ini rule-based, bukan pembacaan AI.
+              </div>
+            </div>
+          </div>
+          <strong id="energy-score-value">0</strong>
+          <span id="energy-score-label">Stabil</span>
+        </article>
+        <article class="metric-live-card">
+          <span class="metric-live-kicker">Kp-index</span>
+          <strong id="hero-kp-value">--</strong>
+          <span id="hero-kp-note">Belum tersedia</span>
+        </article>
+        <article class="metric-live-card metric-moon">
+          <span class="metric-live-kicker">Moon</span>
+          <strong id="hero-moon-value">0%</strong>
+          <span id="hero-moon-label">Fase bulan</span>
+        </article>
+        <article class="metric-live-card metric-status">
+          <span class="metric-live-kicker">Status</span>
+          <strong id="live-status-value">Live</strong>
+          <span id="live-status-label">Mode langsung</span>
+        </article>
+      </section>
+
+      <section class="energy-gauge-panel">
+        <div class="energy-gauge-shell">
+          <div class="energy-orbit energy-orbit-left" aria-hidden="true">
+            <span class="energy-orbit-line"></span>
+            <span class="energy-orbit-dot"></span>
+          </div>
+          <div class="energy-scale energy-scale-left" aria-hidden="true">
+            <span>Tenang</span>
+            <span>Aktif</span>
+            <span>Intense</span>
+          </div>
+          <div id="energy-score-ring" class="energy-ring" style="--energy-score:0;">
+            <div class="energy-ring-inner">
+              <strong id="energy-gauge-value">0</strong>
+              <span id="energy-gauge-label">STABIL</span>
+            </div>
+          </div>
+          <div class="energy-scale energy-scale-right" aria-hidden="true">
+            <span>Stabil</span>
+            <span>Meningkat</span>
+            <span>Puncak</span>
+          </div>
+          <div class="energy-orbit energy-orbit-right" aria-hidden="true">
+            <span class="energy-orbit-line"></span>
+            <span class="energy-orbit-dot"></span>
+          </div>
+        </div>
+        <p id="energy-today-summary" class="energy-today-summary">
+          Energi hari ini menunggu pembacaan live.
+        </p>
+      </section>
+
+      <section class="dashboard-grid">
+        <article class="panel panel-visual">
+          <div class="panel-heading">
+            <div>
+              <p class="panel-label">Grafik Live</p>
+              <h2>Spectrogram Hari Ini</h2>
+            </div>
+            <div class="panel-heading-meta">
+              <span id="whiteout-alert" class="whiteout-alert" hidden>White-out aktif</span>
+            </div>
+          </div>
+
+          <div class="visual-shell">
+            <div id="visual-state" class="visual-state">Memuat feed live...</div>
+            <img
+              id="live-image"
+              class="live-image"
+              alt="Spectrogram live Schumann Resonance dari monitor publik"
+            />
+          </div>
+          <div id="source-meta" class="panel-meta panel-meta-source source-meta-chips">
+            <span id="source-origin-chip" class="source-chip">Menyiapkan sumber</span>
+            <span id="source-cadence-chip" class="source-chip">Menyiapkan interval</span>
+            <span id="source-mode-chip" class="source-chip">Mode --</span>
+          </div>
+
+          <div class="visual-footnotes">
+            <div class="visual-footnote-card">
+              <span class="visual-footnote-label">Tentang Data</span>
+              <p class="panel-note">
+                Monitor publik ini diperbarui berkala dan dipakai untuk observasi
+                live harian.
+              </p>
+            </div>
+            <div class="visual-footnote-card">
+              <span class="visual-footnote-label">Cara Membaca</span>
+              <p class="panel-note panel-note-reading">
+                Warna terang menandakan sinyal lebih intens. Garis horizontal
+                menunjukkan pita harmonik, sementara lonjakan vertikal dan
+                white-out biasanya menandakan fase aktivitas lebih kuat.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel">
+          <p class="panel-label">Rata-rata 24 Jam</p>
+          <div id="visual-average-grid" class="visual-average-grid">
+            <div class="visual-average-card">
+              <span>Aktivitas rata-rata</span>
+              <strong id="avg-activity-value">Menunggu</strong>
+              <small id="avg-activity-note">Skor visual 24 jam</small>
+            </div>
+            <div class="visual-average-card">
+              <span>Area terang</span>
+              <strong id="avg-bright-value">0%</strong>
+              <small id="avg-bright-note">Proporsi area intens</small>
+            </div>
+            <div id="avg-whiteout-card" class="visual-average-card">
+              <span>White-out</span>
+              <strong id="avg-whiteout-value">Tidak</strong>
+              <small id="avg-whiteout-note">Belum dianalisis</small>
+            </div>
+            <div class="visual-average-card">
+              <span>Pita harmonik</span>
+              <strong id="avg-harmonic-value">Menunggu</strong>
+              <small id="avg-harmonic-note">Kekuatan pita utama</small>
+            </div>
+          </div>
+          <div class="embedded-noaa">
+            <div class="embedded-noaa-head">
+              <p class="panel-label">NOAA Live</p>
+              <p id="noaa-updated" class="panel-meta">Menunggu data NOAA...</p>
+            </div>
+            <div class="noaa-grid">
+              <div class="noaa-item">
+                <span class="noaa-kicker">Kp-index</span>
+                <strong id="noaa-kp-value">--</strong>
+                <span id="noaa-kp-note">Belum tersedia</span>
+                <div class="noaa-bar"><span id="noaa-kp-bar"></span></div>
+              </div>
+              <div class="noaa-item">
+                <span class="noaa-kicker">Solar Wind</span>
+                <strong id="noaa-wind-value">--</strong>
+                <span id="noaa-wind-note">Belum tersedia</span>
+                <div class="noaa-bar"><span id="noaa-wind-bar"></span></div>
+              </div>
+              <div class="noaa-item">
+                <span class="noaa-kicker">GOES X-ray</span>
+                <strong id="noaa-xray-value">--</strong>
+                <span id="noaa-xray-note">Belum tersedia</span>
+                <div class="noaa-bar"><span id="noaa-xray-bar"></span></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel">
+          <p class="panel-label">Analisis Grafik</p>
+          <h2 id="analysis-title">Rata-rata 24 jam terakhir</h2>
+          <p id="analysis-summary">
+            Menunggu gambar live agar panel interpretasi bisa memberi ringkasan.
+          </p>
+          <ul id="analysis-details" class="analysis-list">
+            <li>Panel ini akan memakai pembacaan piksel langsung jika browser mengizinkannya.</li>
+          </ul>
+          <p id="analysis-reflection" class="analysis-reflection">
+            Ritme visual harian bisa dipakai sebagai bahan refleksi, grounding, dan membaca kualitas energi yang sedang dominan.
+          </p>
+        </article>
+
+        <article class="panel">
+          <p class="panel-label">Gejala yang Mungkin Dirasakan</p>
+          <div id="symptom-groups" class="symptom-groups">
+            <section class="symptom-group">
+              <h3>Fisik</h3>
+              <div id="symptoms-physical" class="symptom-chips">
+                <span class="symptom-chip">Menunggu analisa</span>
+              </div>
+            </section>
+            <section class="symptom-group">
+              <h3>Indera</h3>
+              <div id="symptoms-sensory" class="symptom-chips">
+                <span class="symptom-chip">Menunggu analisa</span>
+              </div>
+            </section>
+            <section class="symptom-group">
+              <h3>Mental &amp; Emotional</h3>
+              <div id="symptoms-mental" class="symptom-chips">
+                <span class="symptom-chip">Menunggu analisa</span>
+              </div>
+            </section>
+            <section class="symptom-group">
+              <h3>Keadaan Positif</h3>
+              <div id="symptoms-positive" class="symptom-chips">
+                <span class="symptom-chip">Menunggu analisa</span>
+              </div>
+            </section>
+          </div>
+        </article>
+
+        <article class="panel">
+          <p class="panel-label">Cosmic Update</p>
+          <h2 id="cosmic-update-title">Cosmic Update</h2>
+          <ul id="cosmic-update-bullets" class="analysis-list">
+            <li>Menunggu pembacaan visual dan data NOAA untuk membuat update.</li>
+          </ul>
+          <p id="cosmic-update-reflection" class="analysis-reflection">
+            Cosmic Update akan merangkum tema energi yang sedang dominan, arah geraknya, dan cara membaca momentum hari ini secara lebih intuitif.
+          </p>
+        </article>
+      </section>
+    </main>
+
+    <script type="module" src="./src/js/app.js?v=20260414a"></script>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "schumann-resonance-live-indonesia",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/app.test.js",
+    "preview": "node server.js"
+  }
+}

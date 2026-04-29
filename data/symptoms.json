@@ -1,0 +1,49 @@
+{
+  "physical": [
+    "Sakit kepala",
+    "Kelelahan",
+    "Pusing",
+    "Mual",
+    "Nyeri punggung",
+    "Nyeri leher",
+    "Nyeri sendi",
+    "Nyeri otot",
+    "Jantung berdebar",
+    "Tekanan darah meningkat",
+    "Sesak napas",
+    "Berkeringat",
+    "Menggigil",
+    "Gangguan pencernaan",
+    "Masalah kulit"
+  ],
+  "sensory": [
+    "Tekanan telinga",
+    "Tinnitus",
+    "Gangguan visual",
+    "Sensitif terhadap cahaya",
+    "Migrain",
+    "Mata tegang"
+  ],
+  "mental_emotional": [
+    "Kecemasan",
+    "Serangan panik",
+    "Gelisah dari dalam",
+    "Mudah tersinggung",
+    "Kesedihan",
+    "Kurang motivasi",
+    "Masalah tidur",
+    "Mimpi intens",
+    "Hiperaktif",
+    "Kabut pikiran"
+  ],
+  "positive_states": [
+    "Seimbang",
+    "Damai batin",
+    "Sukacita",
+    "Belas kasih",
+    "Mengalir",
+    "Jernih",
+    "Berenergi",
+    "Kreatif"
+  ]
+}
