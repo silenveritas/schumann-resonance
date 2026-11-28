@@ -1,23 +1,23 @@
 # Schumann Resonance Live Indonesia
 
-Dashboard berbahasa Indonesia untuk melihat spectrogram Schumann Resonance dari Tomsk, indikator cuaca antariksa NOAA, dan informasi fase bulan. Antarmuka menampilkan status feed agar pengguna dapat membedakan data yang tersedia dari sumber yang sedang bermasalah.
+An Indonesian-language dashboard for viewing the Tomsk Schumann Resonance spectrogram, NOAA space-weather indicators, and moon-phase information. Feed status indicators distinguish available data from sources that are experiencing problems.
 
-![Tampilan dashboard Schumann Resonance Live Indonesia](docs/dashboard.png)
+![Schumann Resonance Live Indonesia dashboard](docs/dashboard.png)
 
-*Screenshot aplikasi lokal. Nilai, waktu, dan ketersediaan feed mengikuti sumber eksternal pada saat pengambilan gambar.*
+*Local application screenshot with the Indonesian interface. Values, timestamps, and feed availability reflect the external sources at the time of capture.*
 
-## Isi dashboard
+## Dashboard contents
 
-- Gambar spectrogram publik dari Tomsk Space Observing System.
-- Analisis visual spectrogram dan ringkasan tampilan dalam rentang 24 jam.
-- Indeks Kp, angin surya, dan sinar-X dari NOAA SWPC.
-- Informasi bulan melalui endpoint lokal yang meneruskan permintaan ke USNO.
+- Public spectrogram imagery from the Tomsk Space Observing System.
+- Visual spectrogram analysis and a summary covering a 24-hour window.
+- Kp index, solar wind, and X-ray readings from NOAA SWPC.
+- Moon information through a local endpoint that forwards requests to USNO.
 
-Ringkasan visual merupakan interpretasi gambar dari aplikasi. Data cuaca antariksa, spectrogram, dan interpretasi tampilan memiliki konteks sumber masing-masing; ringkasan tersebut bukan pengukuran kondisi pribadi pengguna.
+Visual summaries are the application's interpretation of an image. Space-weather measurements, spectrogram imagery, and visual interpretations each have their own source context; these summaries do not measure a user's personal condition.
 
-## Jalankan lokal
+## Run locally
 
-Gunakan Node.js 22.12+ atau Node.js 24. Proyek ini tidak memerlukan instalasi package tambahan.
+Use Node.js 22.12+ or Node.js 24. No additional packages need to be installed.
 
 ```sh
 git clone https://github.com/silenveritas/schumann-resonance.git
@@ -25,9 +25,9 @@ cd schumann-resonance
 npm run preview
 ```
 
-Buka `http://localhost:4173`. Port dapat diatur melalui environment variable `PORT`.
+Open `http://localhost:4173`. Set the `PORT` environment variable to use a different port.
 
-## Pemeriksaan
+## Validation
 
 ```sh
 npm test
@@ -35,18 +35,18 @@ npm test
 
 ## Hosting
 
-Untuk menjalankan seluruh fitur, layani proyek dengan `node server.js` atau `npm run preview` pada host yang menyediakan Node.js. Server melayani file aplikasi serta endpoint `/api/moon`.
+For all features, serve the project with `node server.js` or `npm run preview` on a host that supports Node.js. The server serves the application files and the `/api/moon` endpoint.
 
-Halaman dasarnya juga berupa file statis, tetapi static hosting saja tidak menyediakan `/api/moon`. Jika menggunakan GitHub Pages atau hosting statis lain, sediakan backend/proxy bulan terpisah dan sesuaikan `MOON_CONFIG.localApiUrl` di [`src/js/config.js`](src/js/config.js).
+The main page consists of static files, but static hosting alone does not provide `/api/moon`. For GitHub Pages or another static host, provide a separate moon-data backend or proxy and update `MOON_CONFIG.localApiUrl` in [`src/js/config.js`](src/js/config.js).
 
-Tidak ada tahap build. Berkas halaman berada di `index.html`, JavaScript aktif di `src/js/`, CSS di `src/styles/`, dan ikon di `assets/icons/`. Pertahankan struktur folder ketika melakukan deployment.
+There is no build step. The page is in `index.html`, active JavaScript modules are in `src/js/`, styles are in `src/styles/`, and icons are in `assets/icons/`. Preserve this directory structure when deploying.
 
-## Sumber data dan konfigurasi
+## Data sources and configuration
 
-| Sumber | Digunakan untuk |
+| Source | Used for |
 | --- | --- |
-| [Tomsk Space Observing System](https://sos70.ru/?page_id=47) | Spectrogram publik. |
-| [NOAA SWPC](https://services.swpc.noaa.gov/) | Indeks Kp, plasma angin surya, dan sinar-X. |
-| [USNO Astronomical Applications](https://aa.usno.navy.mil/) | Data bulan melalui `/api/moon`, dengan lokasi Jakarta dan zona UTC+7. |
+| [Tomsk Space Observing System](https://sos70.ru/?page_id=47) | Public spectrogram imagery. |
+| [NOAA SWPC](https://services.swpc.noaa.gov/) | Kp index, solar-wind plasma, and X-ray readings. |
+| [USNO Astronomical Applications](https://aa.usno.navy.mil/) | Moon data through `/api/moon`, using Jakarta coordinates and UTC+7. |
 
-URL feed dan interval refresh diatur di [`src/js/config.js`](src/js/config.js). Koneksi internet diperlukan untuk data eksternal; sumber dapat berubah, menunda pembaruan, membatasi akses, atau sedang offline. Status error pada dashboard tidak selalu menunjukkan kesalahan aplikasi.
+Feed URLs and refresh intervals are configured in [`src/js/config.js`](src/js/config.js). An internet connection is required for external data. Sources can change, delay updates, restrict access, or go offline; a dashboard error does not necessarily indicate an application defect.
