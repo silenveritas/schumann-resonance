@@ -1,29 +1,52 @@
 # Schumann Resonance Live Indonesia
 
-Static site berbahasa Indonesia untuk memantau spectrogram Schumann Resonance secara live dari sumber publik, lengkap dengan status feed, ringkasan singkat, dan tampilan observatorium modern.
+Dashboard berbahasa Indonesia untuk melihat spectrogram Schumann Resonance dari Tomsk, indikator cuaca antariksa NOAA, dan informasi fase bulan. Antarmuka menampilkan status feed agar pengguna dapat membedakan data yang tersedia dari sumber yang sedang bermasalah.
 
-## Jalankan Lokal
+![Tampilan dashboard Schumann Resonance Live Indonesia](docs/dashboard.png)
 
-1. Pastikan Node.js tersedia.
-2. Jalankan `npm run preview`
-3. Buka `http://localhost:4173`
+*Screenshot aplikasi lokal. Nilai, waktu, dan ketersediaan feed mengikuti sumber eksternal pada saat pengambilan gambar.*
 
-## Test
+## Isi dashboard
 
-Jalankan `npm test`
+- Gambar spectrogram publik dari Tomsk Space Observing System.
+- Analisis visual spectrogram dan ringkasan tampilan dalam rentang 24 jam.
+- Indeks Kp, angin surya, dan sinar-X dari NOAA SWPC.
+- Informasi bulan melalui endpoint lokal yang meneruskan permintaan ke USNO.
 
-## Deploy
+Ringkasan visual merupakan interpretasi gambar dari aplikasi. Data cuaca antariksa, spectrogram, dan interpretasi tampilan memiliki konteks sumber masing-masing; ringkasan tersebut bukan pengukuran kondisi pribadi pengguna.
 
-Project ini bisa dipublish langsung ke host static site seperti Netlify, Vercel, GitHub Pages, atau Cloudflare Pages karena seluruh app hanya terdiri dari file statis:
+## Jalankan lokal
 
-- `index.html`
-- `styles.css`
-- `app.js`
-- `site.webmanifest`
-- `favicon.svg`
+Gunakan Node.js 22.12+ atau Node.js 24. Proyek ini tidak memerlukan instalasi package tambahan.
 
-Jika host mendukung build command, cukup biarkan kosong atau gunakan command test terpisah sebelum deploy.
+```sh
+git clone https://github.com/silenveritas/schumann-resonance.git
+cd schumann-resonance
+npm run preview
+```
 
-## Catatan
+Buka `http://localhost:4173`. Port dapat diatur melalui environment variable `PORT`.
 
-Feed utama saat ini memakai gambar spectrogram publik dari Tomsk Space Observing System. Jika sumber publik berubah atau sedang offline, dashboard akan menampilkan fallback status error di UI.
+## Pemeriksaan
+
+```sh
+npm test
+```
+
+## Hosting
+
+Untuk menjalankan seluruh fitur, layani proyek dengan `node server.js` atau `npm run preview` pada host yang menyediakan Node.js. Server melayani file aplikasi serta endpoint `/api/moon`.
+
+Halaman dasarnya juga berupa file statis, tetapi static hosting saja tidak menyediakan `/api/moon`. Jika menggunakan GitHub Pages atau hosting statis lain, sediakan backend/proxy bulan terpisah dan sesuaikan `MOON_CONFIG.localApiUrl` di [`src/js/config.js`](src/js/config.js).
+
+Tidak ada tahap build. Berkas halaman berada di `index.html`, JavaScript aktif di `src/js/`, CSS di `src/styles/`, dan ikon di `assets/icons/`. Pertahankan struktur folder ketika melakukan deployment.
+
+## Sumber data dan konfigurasi
+
+| Sumber | Digunakan untuk |
+| --- | --- |
+| [Tomsk Space Observing System](https://sos70.ru/?page_id=47) | Spectrogram publik. |
+| [NOAA SWPC](https://services.swpc.noaa.gov/) | Indeks Kp, plasma angin surya, dan sinar-X. |
+| [USNO Astronomical Applications](https://aa.usno.navy.mil/) | Data bulan melalui `/api/moon`, dengan lokasi Jakarta dan zona UTC+7. |
+
+URL feed dan interval refresh diatur di [`src/js/config.js`](src/js/config.js). Koneksi internet diperlukan untuk data eksternal; sumber dapat berubah, menunda pembaruan, membatasi akses, atau sedang offline. Status error pada dashboard tidak selalu menunjukkan kesalahan aplikasi.
