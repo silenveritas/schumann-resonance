@@ -1,276 +1,269 @@
-# Desain Halaman Web Schumann Resonance Live Indonesia
+# Schumann Resonance Live Indonesia: Web Page Design
 
-## Ringkasan
+> Historical design specification. This document records the original implementation phase; see the repository README for the current structure and hosting requirements. Indonesian interface labels below are intentional product copy.
 
-Tujuan proyek ini adalah membuat halaman web statis berbahasa Indonesia yang menampilkan grafik Schumann Resonance secara live update dengan pengalaman yang mirip secara fungsi dengan `schumannresonance.today`, tetapi dengan tone campuran: data ilmiah yang jelas dan ringkasan harian yang ringan serta mudah dipahami.
+## Summary
 
-Halaman harus bisa langsung dibuka dan dideploy sebagai static site tanpa backend. Karena itu, sumber data utama diprioritaskan pada feed publik yang dapat ditampilkan langsung dari browser, terutama gambar spectrogram live yang diperbarui berkala. Data pendukung hanya ditambahkan jika dapat diakses secara stabil dari sisi client; jika tidak tersedia, UI harus tetap berfungsi dengan fallback yang jelas.
+The project aims to build an Indonesian-language static web page displaying a live Schumann Resonance chart, with functionality similar to `schumannresonance.today`. Its tone combines clearly presented scientific data with a concise, accessible daily summary.
 
-## Sasaran Produk
+The original requirement is a page that can be opened directly and deployed as a static site without a backend. Prioritize public feeds that browsers can display directly, especially regularly updated spectrogram images. Add supporting data only when it is reliably accessible from the client; otherwise, keep the interface functional with clear fallbacks.
 
-- Menampilkan spectrogram Schumann Resonance live sebagai fokus utama halaman.
-- Menyajikan pengalaman dalam bahasa Indonesia.
-- Memberikan konteks ilmiah singkat agar pengguna memahami apa yang dilihat.
-- Menambahkan ringkasan harian yang ringan tanpa berubah menjadi klaim pseudo-sains.
-- Tetap berfungsi sebagai static site tanpa server-side processing.
-- Tetap usable saat sumber eksternal gagal dimuat atau diblokir CORS.
+## Product goals
 
-## Batasan dan Asumsi
+- Make the live Schumann Resonance spectrogram the page's main focus.
+- Provide an Indonesian-language experience.
+- Give brief scientific context so visitors understand what they see.
+- Add an accessible daily summary without making pseudoscientific claims.
+- Operate as a static site without server-side processing.
+- Remain usable when external sources fail or CORS blocks access.
 
-- Aplikasi tidak memiliki backend atau proxy.
-- Sumber data Schumann Resonance yang realistis untuk static site kemungkinan besar berupa gambar spectrogram live, bukan API numerik resmi yang stabil.
-- Data pendukung seperti space weather atau indeks geomagnetik hanya akan dipakai bila bisa diambil dari browser secara aman.
-- Halaman ini bersifat informatif dan edukatif, bukan alat ilmiah presisi tinggi atau alat medis.
-- Workspace saat ini bukan repo git, sehingga dokumen desain tidak dapat di-commit dalam kondisi sekarang.
+## Constraints and assumptions
 
-## Pendekatan yang Dipertimbangkan
+- This phase has no backend or proxy.
+- A realistic Schumann Resonance source for a static site is likely to be live spectrogram imagery rather than a stable official numerical API.
+- Use supporting data, such as space-weather or geomagnetic indices, only when browsers can retrieve it safely.
+- The page is informational and educational, not a precision scientific instrument or medical tool.
+- At the time of this design, the workspace is not a Git repository, so the design cannot yet be committed.
 
-### Opsi 1: Static page dengan spectrogram live + auto-refresh
+## Approaches considered
 
-Ini adalah pendekatan paling sederhana dan paling sesuai dengan kebutuhan deploy statis. Halaman mengambil gambar spectrogram dari sumber publik, menampilkan waktu refresh, dan menyusun ringkasan informatif di sekitar feed tersebut.
+### Option 1: Static page with a live spectrogram and automatic refresh
 
-Kelebihan:
+This is the simplest approach and best matches static deployment. Fetch a public spectrogram image, show the refresh time, and present explanatory summaries around the feed.
 
-- Paling mudah dideploy.
-- Risiko integrasi paling rendah.
-- Tetap memberi pengalaman live yang nyata.
+Advantages:
 
-Kekurangan:
+- Easiest to deploy.
+- Lowest integration risk.
+- Provides a visible live-update experience.
 
-- Tidak menjamin data numerik detail seperti amplitudo/frekuensi hasil parsing.
-- Bergantung pada kestabilan sumber gambar publik.
+Limitations:
 
-### Opsi 2: Static page dengan spectrogram live + API pendukung client-side
+- Does not guarantee detailed numerical readings, such as parsed amplitude or frequency values.
+- Depends on the stability of a public image source.
 
-Pendekatan ini menambah data lain seperti Kp-index atau space weather jika endpoint publik bisa dipanggil langsung dari browser.
+### Option 2: Static page with a live spectrogram and client-side supporting APIs
 
-Kelebihan:
+Add data such as the Kp index or space weather when a public endpoint supports direct browser requests.
 
-- Dashboard terasa lebih kaya dan informatif.
-- Masih bisa dideploy sebagai static site.
+Advantages:
 
-Kekurangan:
+- A richer, more informative dashboard.
+- Still compatible with static hosting.
 
-- Rentan masalah CORS atau rate limit.
-- Perlu fallback yang lebih hati-hati.
+Limitations:
 
-### Opsi 3: Backend/proxy ringan
+- Susceptible to CORS restrictions and rate limits.
+- Requires more careful fallback behavior.
 
-Pendekatan ini memungkinkan parsing feed, normalisasi data, dan konsistensi lebih baik.
+### Option 3: Lightweight backend or proxy
 
-Kelebihan:
+This approach supports feed parsing, data normalization, and greater consistency.
 
-- Paling fleksibel dan kuat secara teknis.
-- Bisa menghasilkan angka live turunan dari feed utama.
+Advantages:
 
-Kekurangan:
+- Most technically flexible approach.
+- Can derive live numerical values from the primary feed.
 
-- Tidak cocok dengan syarat tanpa backend.
-- Menambah biaya deploy dan kompleksitas operasional.
+Limitations:
 
-## Pendekatan Terpilih
+- Does not meet the original no-backend requirement.
+- Adds deployment cost and operational complexity.
 
-Pendekatan yang dipilih adalah kombinasi Opsi 1 dan sebagian Opsi 2:
+## Selected approach
 
-- Feed utama menggunakan spectrogram live publik yang di-refresh otomatis.
-- Data pendukung hanya ditampilkan jika dapat diakses langsung dari browser.
-- Seluruh halaman tetap berfungsi meskipun hanya feed utama yang tersedia.
+Combine Option 1 with selected parts of Option 2:
 
-Rekomendasi ini paling sesuai dengan kebutuhan "bisa langsung dibuka/deploy" sambil tetap menghadirkan nuansa live update yang nyata.
+- Automatically refresh a public spectrogram as the primary feed.
+- Show supporting data only when accessible directly from the browser.
+- Keep the page functional when only the primary feed is available.
 
-## Arsitektur
+This approach meets the requirement for direct opening and deployment while providing visible live updates.
 
-Sistem terdiri dari satu halaman statis dengan JavaScript client-side ringan:
+## Architecture
 
-1. Modul konfigurasi sumber data
-   Menyimpan URL feed spectrogram utama, interval refresh, label sumber, serta konfigurasi endpoint pendukung.
+The system consists of one static page with lightweight client-side JavaScript:
 
-2. Modul pemuat feed live
-   Bertugas merender gambar spectrogram, menambahkan cache-busting query string, memantau keberhasilan/gagal muat, dan memperbarui status terakhir.
+1. **Data-source configuration:** stores the spectrogram URL, refresh interval, source labels, and supporting endpoint settings.
+2. **Live-feed loader:** renders the spectrogram, adds cache-busting query parameters, monitors load success or failure, and updates the latest status.
+3. **Status and summary module:** produces a short daily summary from feed status, update time, and successfully loaded supporting data.
+4. **Dashboard interface:** manages the hero section, metric cards, chart panel, educational content, error states, and responsive layout.
+5. **Fallback module:** handles failed requests, displays readable messages, and keeps other dashboard areas working when a source fails.
 
-3. Modul status dan ringkasan
-   Menghasilkan ringkasan harian ringan berdasarkan status feed yang tersedia, waktu pembaruan, dan data pendukung yang berhasil dimuat.
+## Page components
 
-4. Modul UI dashboard
-   Mengelola hero, kartu statistik, panel grafik, edukasi, error state, dan responsive layout.
+### 1. Hero section
 
-5. Modul fallback
-   Menangani kegagalan fetch, menampilkan pesan yang ramah, serta memastikan area dashboard lain tidak rusak jika sumber tertentu gagal.
+The top of the page contains:
 
-## Komponen Halaman
+- An Indonesian main title.
+- A short subtitle explaining that this is a live Schumann Resonance monitor.
+- Status labels such as `Live`, `Memuat` (loading), and `Sumber Bermasalah` (source issue).
+- The last update time.
+- Actions such as `Muat Ulang` (refresh) and `Lihat Sumber` (view source).
 
-### 1. Hero
+### 2. Live chart panel
 
-Bagian atas halaman menampilkan:
+This is the page's main focus:
 
-- Judul utama dalam bahasa Indonesia.
-- Subtitle singkat yang menjelaskan bahwa ini monitor live Schumann Resonance.
-- Badge status seperti `Live`, `Memuat`, atau `Sumber Bermasalah`.
-- Waktu pembaruan terakhir.
-- Tombol aksi seperti `Muat Ulang` dan `Lihat Sumber`.
+- Display a live spectrogram image from a public source.
+- Refresh automatically at a controlled interval.
+- Provide loading and error indicators.
+- Show source attribution and a brief explanation of the update interval.
+- Support a large desktop view and a usable mobile layout.
 
-### 2. Panel Grafik Live
+### 3. Today's summary
 
-Ini adalah fokus utama halaman:
+Provide an accessible interpretation in Indonesian:
 
-- Menampilkan gambar spectrogram live dari sumber publik.
-- Otomatis refresh dengan interval terkontrol.
-- Menyediakan indikator loading dan error.
-- Menampilkan caption sumber dan penjelasan singkat mengenai jeda update.
-- Mendukung tampilan besar di desktop dan tetap nyaman di mobile.
+- A short account of the chart's current appearance.
+- Cautious wording, such as “activity appears quiet” or “several bands show increased intensity.”
+- A label explaining that the summary is informational, not a diagnosis or definitive scientific claim.
 
-### 3. Ringkasan Hari Ini
+Use simple rules and feed observations, rather than an external AI model.
 
-Panel ini menyajikan interpretasi ringan dalam bahasa Indonesia:
+### 4. Supporting data
 
-- Narasi singkat tentang kondisi grafik saat ini.
-- Penjelasan bernada hati-hati, misalnya "aktivitas tampak tenang" atau "terlihat lonjakan intensitas pada beberapa pita".
-- Label yang menegaskan bahwa ringkasan ini bersifat informatif, bukan diagnosis atau klaim ilmiah final.
+Include:
 
-Ringkasan akan berbasis aturan sederhana dan observasi feed, bukan model AI eksternal.
+- Reference Schumann harmonic frequencies: 7.83, 14.3, 20.8, 27.3, and 33.8 Hz.
+- Cards for additional data, such as the Kp index, when available.
+- Data-source states: active, delayed, failed, or unavailable.
 
-### 4. Data Pendukung
+If a supporting API is unavailable, keep the card visible with a fallback label such as `Belum tersedia dari browser` (not available from the browser).
 
-Bagian ini berisi:
+### 5. Educational panel
 
-- Frekuensi harmonik Schumann referensi: 7.83, 14.3, 20.8, 27.3, 33.8 Hz.
-- Kartu status untuk data tambahan seperti Kp-index jika tersedia.
-- Status sumber data: aktif, tertunda, gagal, atau tidak tersedia.
+Explain:
 
-Jika API pendukung tidak tersedia, kartu tetap tampil dengan label fallback seperti "Belum tersedia dari browser".
+- What Schumann Resonance is.
+- How to read a spectrogram.
+- The general meaning of color and intensity.
+- The limits of data interpretation.
 
-### 5. Panel Edukasi
+Visitors should be able to understand the context without opening another source.
 
-Bagian ini menjelaskan:
+## Data flow
 
-- Apa itu Schumann Resonance.
-- Cara membaca spectrogram.
-- Arti warna atau intensitas secara umum.
-- Batasan interpretasi data.
+### Primary feed
 
-Tujuannya agar pengunjung awam tetap bisa memahami konteks tanpa harus membuka sumber lain.
+When the page opens:
 
-## Alur Data
+1. Prepare the primary spectrogram URL.
+2. Add a cache-busting parameter so the browser requests a fresh version.
+3. Display the loading state.
+4. If the image loads, switch to live status and record the update time.
+5. Refresh the image URL after the configured interval to keep the feed updating.
 
-### Feed utama
+### Supporting data
 
-Saat halaman dibuka:
+1. Request supporting endpoints that the browser can access.
+2. Summarize successful responses in metric cards.
+3. Keep cards visible in an unavailable state when requests fail.
 
-1. Client menyiapkan URL spectrogram utama.
-2. Client menambahkan parameter cache-busting agar browser meminta versi terbaru.
-3. UI menampilkan status loading.
-4. Jika gambar berhasil dimuat, UI memperbarui status ke live dan mencatat waktu pembaruan.
-5. Setelah interval tertentu, URL gambar diperbarui kembali agar feed tampak terus bergerak.
+### Summary
 
-### Data pendukung
+Build the summary from:
 
-1. Client mencoba memanggil endpoint pendukung yang diizinkan browser.
-2. Bila berhasil, data diringkas ke kartu statistik.
-3. Bila gagal, kartu tetap tampil dengan state tidak tersedia.
+- Primary-feed success status.
+- Time elapsed since the last update.
+- Successfully loaded supporting data.
+- Measured narrative templates that avoid overstating the evidence.
 
-### Ringkasan
+## Error handling
 
-Ringkasan dibangun dari:
+Handle these cases:
 
-- Status keberhasilan feed utama.
-- Umur pembaruan terakhir.
-- Data pendukung yang berhasil dimuat.
-- Template narasi yang aman dan tidak berlebihan.
+- The spectrogram image fails to load.
+- The image remains unchanged for too long.
+- A supporting API fails because of CORS, a timeout, or an offline source.
+- A visitor opens the page over a slow connection.
 
-## Error Handling
+Expected behavior:
 
-UI harus menangani kasus berikut:
+- The hero displays an accurate, understandable status.
+- The chart area shows an informative placeholder or error card.
+- The `Muat Ulang` refresh action remains available.
+- Educational content and reference harmonics remain visible even if the primary feed fails.
 
-- Gambar spectrogram gagal dimuat.
-- Gambar terlalu lama tidak berubah.
-- API pendukung gagal karena CORS, timeout, atau sumber offline.
-- Pengguna membuka halaman dalam koneksi lambat.
+## Visual design
 
-Perilaku yang diinginkan:
+Use a modern observatory aesthetic:
 
-- Hero menampilkan status yang jujur dan mudah dipahami.
-- Panel grafik menunjukkan placeholder/error card yang informatif.
-- Tombol `Muat Ulang` selalu tersedia.
-- Bagian edukasi dan harmonik tetap tampil meskipun feed utama gagal.
+- A night-sky palette with deep blue, cyan, and aurora green.
+- High-contrast, translucent panels for readability.
+- A visual focus on the live chart.
+- Clear modern typography with a technical but approachable character.
+- Subtle loading, status, and card-transition animations.
 
-## Desain Visual
+The design should feel serious and contemporary rather than mystical or sensational.
 
-Bahasa visual yang dipilih adalah observatorium modern:
-
-- Latar bernuansa malam, biru tua, cyan, dan hijau aurora.
-- Panel semi-transparan dengan kontras tinggi untuk keterbacaan.
-- Fokus visual pada grafik live.
-- Tipografi modern dan tegas, dengan nuansa teknis tetapi tetap ramah.
-- Animasi ringan untuk loading, badge status, dan transisi kartu.
-
-Desain harus terasa serius dan modern, bukan mistik atau sensasional.
-
-## Responsive Behavior
+## Responsive behavior
 
 ### Desktop
 
-- Grafik live menjadi elemen paling dominan.
-- Ringkasan dan data pendukung dapat diletakkan sebagai panel samping atau grid.
+- The live chart is the dominant element.
+- Summary and supporting data can use side panels or a grid.
 
 ### Mobile
 
-- Grafik live tetap tampil di urutan awal.
-- Kartu informasi ditumpuk vertikal.
-- Tombol aksi cukup besar untuk disentuh.
-- Teks penjelasan tetap ringkas dan terbaca.
+- Keep the live chart near the beginning of the page.
+- Stack information cards vertically.
+- Make actions large enough for touch input.
+- Keep explanatory text concise and readable.
 
-## Konten Bahasa Indonesia
+## Indonesian interface copy
 
-Semua copy utama akan ditulis dalam bahasa Indonesia:
+Write the main interface copy in Indonesian:
 
-- Judul dan subtitle halaman.
-- Label status.
-- Penjelasan harmonik.
-- Ringkasan harian.
-- Pesan error dan fallback.
+- Page title and subtitle.
+- Status labels.
+- Harmonic explanations.
+- Daily summary.
+- Error and fallback messages.
 
-Istilah teknis seperti `Hz`, `Kp-index`, `harmonik`, dan `spectrogram` boleh dipertahankan bila lebih jelas daripada padanan penuh.
+Retain technical terms such as `Hz`, `Kp-index`, `harmonik`, and `spectrogram` when they are clearer than a fully translated alternative.
 
-## Aksesibilitas
+## Accessibility
 
-- Kontras warna harus cukup tinggi.
-- Gambar live harus memiliki alt text deskriptif.
-- Status penting tidak boleh hanya mengandalkan warna.
-- Tombol refresh harus dapat diakses keyboard.
-- Struktur heading harus logis.
+- Provide sufficient color contrast.
+- Give the live image descriptive alt text.
+- Do not communicate important status through color alone.
+- Make the refresh action keyboard accessible.
+- Use a logical heading hierarchy.
 
-## Strategi Pengujian
+## Testing strategy
 
-Pengujian implementasi nanti harus mencakup:
+Implementation tests should cover:
 
-- Load awal halaman berhasil.
-- Refresh berkala memperbarui sumber gambar.
-- State loading, success, dan error tampil benar.
-- Layout tetap baik di desktop dan mobile.
-- Kartu fallback muncul saat fetch data pendukung gagal.
-- Copy Indonesia tampil konsisten.
+- Successful initial page load.
+- Scheduled refresh of the image source.
+- Correct loading, success, and error states.
+- Usable desktop and mobile layouts.
+- Fallback cards when supporting requests fail.
+- Consistent Indonesian interface copy.
 
-## Implementasi yang Direncanakan
+## Planned implementation
 
-Implementasi akan fokus pada satu halaman statis yang dapat dibuka langsung:
+The original implementation focuses on one static page that can be opened directly:
 
-- `index.html` untuk struktur dashboard.
-- `styles.css` untuk visual dan responsive layout.
-- `app.js` untuk refresh feed live, status UI, ringkasan, dan data pendukung.
+- `index.html` for dashboard structure.
+- `styles.css` for appearance and responsive layout.
+- `app.js` for feed refresh, interface status, summaries, and supporting data.
 
-Jika dibutuhkan, dapat ditambahkan folder aset kecil untuk ikon atau ilustrasi pendukung, tetapi inti solusi tetap sederhana dan portable.
+Add a small asset directory for icons or supporting illustrations if needed, while keeping the solution simple and portable.
 
-## Risiko Utama
+## Main risks
 
-- Feed publik bisa berubah URL atau kebijakannya.
-- Beberapa sumber mungkin tidak mengizinkan embedding lintas-origin.
-- Data live numerik sangat terbatas tanpa backend.
-- Ringkasan otomatis harus tetap berhati-hati agar tidak memberi kesan klaim ilmiah yang berlebihan.
+- Public-feed URLs or usage policies may change.
+- Some sources may prohibit cross-origin embedding.
+- Live numerical data is limited without a backend.
+- Automated summaries need cautious wording to avoid overstating scientific claims.
 
-## Keputusan Final
+## Final decisions
 
-- Produk berbentuk static site berbahasa Indonesia.
-- Fokus utama adalah spectrogram Schumann Resonance live yang di-refresh otomatis.
-- Data pendukung hanya bersifat opportunistic dan harus punya fallback.
-- Tone konten adalah campuran ilmiah dan ringan, tetapi tetap bertanggung jawab.
-- Tidak ada backend pada fase ini.
+- Build an Indonesian-language static site.
+- Make the automatically refreshed live spectrogram the primary focus.
+- Treat supporting data as optional and provide fallbacks.
+- Combine scientific context with accessible, responsible explanations.
+- Use no backend in this original phase.

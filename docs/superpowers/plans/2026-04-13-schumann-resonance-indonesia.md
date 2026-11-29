@@ -1,10 +1,12 @@
 # Schumann Resonance Live Indonesia Implementation Plan
 
+> Historical implementation plan. See the repository README for current hosting requirements. Code samples retain the original Indonesian interface text.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Membangun halaman web statis berbahasa Indonesia yang menampilkan spectrogram Schumann Resonance live dengan auto-refresh, status sumber, ringkasan harian ringan, dan fallback yang rapi saat sumber eksternal gagal.
+**Goal:** Build an Indonesian-language static page with a live Schumann Resonance spectrogram, automatic refresh, source status, a short daily summary, and clear fallbacks when external sources fail.
 
-**Architecture:** Solusi dibangun sebagai static site kecil dengan `index.html` untuk struktur dashboard, `styles.css` untuk tampilan observatorium modern yang responsif, dan `app.js` untuk logika refresh gambar live, state UI, serta data pendukung. Logika yang perlu diuji dipisahkan ke fungsi-fungsi murni agar bisa diuji dengan `node --test` tanpa backend atau framework tambahan.
+**Architecture:** A small static site uses `index.html` for dashboard structure, `styles.css` for a responsive observatory-style interface, and `app.js` for image refresh, interface state, and supporting data. Extract testable logic into pure functions that can run under `node --test` without a backend or an additional framework.
 
 **Tech Stack:** HTML5, CSS3, vanilla JavaScript, Node built-in test runner (`node --test`)
 
@@ -13,21 +15,21 @@
 ## File Structure
 
 - Create: `G:/SILENVERITAS/PROJECT/SR/index.html`
-  Tanggung jawab: struktur dashboard, container status, area spectrogram, panel ringkasan, panel edukasi, dan tombol aksi.
+  Responsibility: dashboard structure, status containers, spectrogram area, summary and educational panels, and action buttons.
 - Create: `G:/SILENVERITAS/PROJECT/SR/styles.css`
-  Tanggung jawab: layout responsif, tema observatorium modern, status badge, kartu informasi, dan state loading/error.
+  Responsibility: responsive layout, observatory styling, status badges, information cards, and loading/error states.
 - Create: `G:/SILENVERITAS/PROJECT/SR/app.js`
-  Tanggung jawab: konfigurasi sumber data, refresh spectrogram, render status, fallback data pendukung, dan inisialisasi UI.
+  Responsibility: data-source configuration, spectrogram refresh, status rendering, supporting-data fallbacks, and interface initialization.
 - Create: `G:/SILENVERITAS/PROJECT/SR/tests/app.test.js`
-  Tanggung jawab: menguji fungsi murni seperti cache-busting URL, pemetaan status sumber, dan generator ringkasan bahasa Indonesia.
+  Responsibility: test pure functions, including cache-busting URLs, source-status mapping, and Indonesian summary generation.
 - Create: `G:/SILENVERITAS/PROJECT/SR/package.json`
-  Tanggung jawab: menyediakan script `test` berbasis Node bawaan tanpa dependensi eksternal.
+  Responsibility: provide a `test` script using the built-in Node test runner without external dependencies.
 
 ## Version Control Note
 
-Workspace saat ini bukan repo git. Karena itu, setiap langkah "Commit" di bawah diganti menjadi checkpoint verifikasi lokal. Jika repo git diinisialisasi nanti, perintah commit yang disarankan sudah disiapkan pada setiap task.
+At the time of this plan, the workspace is not a Git repository. Each “Commit” step below therefore serves as a local verification checkpoint. Suggested commit commands are included for use if Git is initialized later.
 
-### Task 1: Siapkan test harness dan fungsi utilitas dasar
+### Task 1: Set up the test harness and basic utilities
 
 **Files:**
 - Create: `G:/SILENVERITAS/PROJECT/SR/package.json`
@@ -77,7 +79,7 @@ test('buildDailySummary menghasilkan ringkasan bahasa Indonesia untuk kondisi li
 - [ ] **Step 2: Run test to verify it fails**
 
 Run: `node --test tests/app.test.js`
-Expected: FAIL dengan error impor seperti `The requested module '../app.js' does not provide an export named 'buildDailySummary'`
+Expected: FAIL with an import error such as `The requested module '../app.js' does not provide an export named 'buildDailySummary'`
 
 - [ ] **Step 3: Write minimal implementation**
 
@@ -131,7 +133,7 @@ if (typeof window !== 'undefined') {
 - [ ] **Step 4: Run test to verify it passes**
 
 Run: `node --test tests/app.test.js`
-Expected: PASS untuk 3 test
+Expected: all 3 tests PASS
 
 - [ ] **Step 5: Checkpoint**
 
@@ -141,7 +143,7 @@ Run:
 dir G:\SILENVERITAS\PROJECT\SR
 ```
 
-Expected: `app.js`, `package.json`, dan folder `tests` sudah ada.
+Expected: `app.js`, `package.json`, and the `tests` directory exist.
 
 If git is initialized later:
 
@@ -150,7 +152,7 @@ git add app.js package.json tests/app.test.js
 git commit -m "test: add core live feed utility coverage"
 ```
 
-### Task 2: Bangun struktur HTML dashboard Indonesia
+### Task 2: Build the Indonesian dashboard HTML structure
 
 **Files:**
 - Modify: `G:/SILENVERITAS/PROJECT/SR/tests/app.test.js`
@@ -159,7 +161,7 @@ git commit -m "test: add core live feed utility coverage"
 
 - [ ] **Step 1: Write the failing test**
 
-Tambahkan test baru untuk memastikan formatter label dan sumber siap dirender ke HTML:
+Add a test confirming that source and label formatters produce values ready for HTML rendering:
 
 ```js
 test('buildSourceMeta menghasilkan label sumber yang manusiawi', () => {
@@ -175,7 +177,7 @@ test('buildSourceMeta menghasilkan label sumber yang manusiawi', () => {
 });
 ```
 
-Tambahkan impor:
+Add these imports:
 
 ```js
 import {
@@ -189,11 +191,11 @@ import {
 - [ ] **Step 2: Run test to verify it fails**
 
 Run: `node --test tests/app.test.js`
-Expected: FAIL dengan error `buildSourceMeta` belum diekspor
+Expected: FAIL because `buildSourceMeta` is not yet exported
 
 - [ ] **Step 3: Write minimal implementation**
 
-Tambahkan fungsi baru ke `app.js`:
+Add a function to `app.js`:
 
 ```js
 export function buildSourceMeta({ name, cadenceMinutes }) {
@@ -204,7 +206,7 @@ export function buildSourceMeta({ name, cadenceMinutes }) {
 }
 ```
 
-Buat `index.html`:
+Create `index.html`:
 
 ```html
 <!DOCTYPE html>
@@ -297,7 +299,7 @@ Buat `index.html`:
 - [ ] **Step 4: Run test to verify it passes**
 
 Run: `node --test tests/app.test.js`
-Expected: PASS untuk seluruh test termasuk `buildSourceMeta`
+Expected: all tests PASS, including `buildSourceMeta`
 
 - [ ] **Step 5: Checkpoint**
 
@@ -307,7 +309,7 @@ Run:
 Get-Content G:\SILENVERITAS\PROJECT\SR\index.html
 ```
 
-Expected: file memuat `Schumann Resonance Live Indonesia`, `feed-status`, `live-image`, dan `summary-body`
+Expected: the file contains `Schumann Resonance Live Indonesia`, `feed-status`, `live-image`, and `summary-body`
 
 If git is initialized later:
 
@@ -316,7 +318,7 @@ git add app.js index.html tests/app.test.js
 git commit -m "feat: add indonesia live dashboard structure"
 ```
 
-### Task 3: Tambahkan styling observatorium modern yang responsif
+### Task 3: Add responsive observatory styling
 
 **Files:**
 - Create: `G:/SILENVERITAS/PROJECT/SR/styles.css`
@@ -324,7 +326,7 @@ git commit -m "feat: add indonesia live dashboard structure"
 
 - [ ] **Step 1: Write the failing test**
 
-Tambahkan assertion HTML sederhana untuk hook CSS agar layout bisa ditarget:
+Add a simple HTML assertion for the CSS hooks needed by the layout:
 
 ```js
 import { readFileSync } from 'node:fs';
@@ -340,11 +342,11 @@ test('index memiliki hook kelas untuk layout dashboard dan state visual', () => 
 - [ ] **Step 2: Run test to verify it fails**
 
 Run: `node --test tests/app.test.js`
-Expected: FAIL jika `index.html` belum memiliki hook yang disebut atau path file belum terbaca dengan benar
+Expected: FAIL if `index.html` lacks the required hooks or the file path cannot be read correctly
 
 - [ ] **Step 3: Write minimal implementation**
 
-Buat `styles.css`:
+Create `styles.css`:
 
 ```css
 :root {
@@ -454,12 +456,12 @@ body {
 }
 ```
 
-Jika test gagal karena hook kelas belum tepat, sesuaikan `index.html` agar memuat kelas yang diuji tanpa mengubah struktur dasar.
+If the test fails because class hooks do not match, adjust `index.html` to include the tested classes without changing its basic structure.
 
 - [ ] **Step 4: Run test to verify it passes**
 
 Run: `node --test tests/app.test.js`
-Expected: PASS, termasuk test pembacaan `index.html`
+Expected: PASS, including the test that reads `index.html`
 
 - [ ] **Step 5: Checkpoint**
 
@@ -469,7 +471,7 @@ Run:
 Get-Content G:\SILENVERITAS\PROJECT\SR\styles.css
 ```
 
-Expected: ada aturan untuk `:root`, `.dashboard-grid`, `.panel-visual`, dan `@media (max-width: 860px)`
+Expected: rules for `:root`, `.dashboard-grid`, `.panel-visual`, and `@media (max-width: 860px)` exist
 
 If git is initialized later:
 
@@ -478,7 +480,7 @@ git add index.html styles.css tests/app.test.js
 git commit -m "feat: add responsive observatory dashboard styling"
 ```
 
-### Task 4: Sambungkan feed live, status UI, dan fallback error
+### Task 4: Connect the live feed, interface status, and error fallbacks
 
 **Files:**
 - Modify: `G:/SILENVERITAS/PROJECT/SR/tests/app.test.js`
@@ -487,7 +489,7 @@ git commit -m "feat: add responsive observatory dashboard styling"
 
 - [ ] **Step 1: Write the failing test**
 
-Tambahkan dua test baru:
+Add two tests:
 
 ```js
 test('formatLastUpdated mengembalikan label waktu Indonesia yang ringkas', () => {
@@ -505,7 +507,7 @@ test('getVisualMessage menampilkan pesan error saat feed gagal', () => {
 });
 ```
 
-Tambahkan impor:
+Add these imports:
 
 ```js
 import {
@@ -521,11 +523,11 @@ import {
 - [ ] **Step 2: Run test to verify it fails**
 
 Run: `node --test tests/app.test.js`
-Expected: FAIL karena `formatLastUpdated` dan `getVisualMessage` belum ada
+Expected: FAIL because `formatLastUpdated` and `getVisualMessage` do not yet exist
 
 - [ ] **Step 3: Write minimal implementation**
 
-Tambahkan fungsi dan inisialisasi DOM ke `app.js`:
+Add functions and DOM initialization to `app.js`:
 
 ```js
 const FEED_CONFIG = {
@@ -638,12 +640,12 @@ if (typeof window !== 'undefined') {
 }
 ```
 
-Di `index.html`, pastikan elemen `#source-link`, `#source-meta`, `#visual-state`, `#refresh-button`, `#summary-title`, dan `#summary-body` tetap ada.
+In `index.html`, retain `#source-link`, `#source-meta`, `#visual-state`, `#refresh-button`, `#summary-title`, and `#summary-body`.
 
 - [ ] **Step 4: Run test to verify it passes**
 
 Run: `node --test tests/app.test.js`
-Expected: PASS untuk seluruh test utilitas dan formatter
+Expected: all utility and formatter tests PASS
 
 - [ ] **Step 5: Checkpoint**
 
@@ -653,7 +655,7 @@ Run:
 Get-Content G:\SILENVERITAS\PROJECT\SR\app.js
 ```
 
-Expected: ada `FEED_CONFIG`, `refreshImage`, `mount`, `formatLastUpdated`, dan `getVisualMessage`
+Expected: `FEED_CONFIG`, `refreshImage`, `mount`, `formatLastUpdated`, and `getVisualMessage` exist
 
 If git is initialized later:
 
@@ -662,7 +664,7 @@ git add app.js index.html tests/app.test.js
 git commit -m "feat: wire live spectrogram refresh and status handling"
 ```
 
-### Task 5: Tambahkan data pendukung ringan dan final verification
+### Task 5: Add lightweight supporting data and final verification
 
 **Files:**
 - Modify: `G:/SILENVERITAS/PROJECT/SR/tests/app.test.js`
@@ -672,7 +674,7 @@ git commit -m "feat: wire live spectrogram refresh and status handling"
 
 - [ ] **Step 1: Write the failing test**
 
-Tambahkan test untuk fallback data pendukung:
+Add a test for supporting-data fallbacks:
 
 ```js
 test('buildSupportCardModel mengembalikan fallback saat data Kp tidak tersedia', () => {
@@ -686,7 +688,7 @@ test('buildSupportCardModel mengembalikan fallback saat data Kp tidak tersedia',
 });
 ```
 
-Tambahkan impor:
+Add these imports:
 
 ```js
 import {
@@ -703,11 +705,11 @@ import {
 - [ ] **Step 2: Run test to verify it fails**
 
 Run: `node --test tests/app.test.js`
-Expected: FAIL karena `buildSupportCardModel` belum diekspor
+Expected: FAIL because `buildSupportCardModel` is not yet exported
 
 - [ ] **Step 3: Write minimal implementation**
 
-Tambahkan fungsi dan UI kecil:
+Add the function and a small interface component:
 
 ```js
 export function buildSupportCardModel(kpValue) {
@@ -729,7 +731,7 @@ export function buildSupportCardModel(kpValue) {
 }
 ```
 
-Tambahkan di `index.html` satu panel baru:
+Add a panel to `index.html`:
 
 ```html
 <article class="panel">
@@ -740,7 +742,7 @@ Tambahkan di `index.html` satu panel baru:
 </article>
 ```
 
-Tambahkan render sederhana di `app.js`:
+Add a simple renderer to `app.js`:
 
 ```js
 function renderSupport(dom, kpValue = null) {
@@ -751,7 +753,7 @@ function renderSupport(dom, kpValue = null) {
 }
 ```
 
-Perluas `setupDom()`:
+Extend `setupDom()`:
 
 ```js
 supportTitle: document.querySelector('#support-title'),
@@ -759,9 +761,9 @@ supportValue: document.querySelector('#support-value'),
 supportNote: document.querySelector('#support-note'),
 ```
 
-Panggil `renderSupport(dom, null);` saat `mount()` dijalankan.
+Call `renderSupport(dom, null);` when `mount()` runs.
 
-Tambahkan gaya ringkas ke `styles.css`:
+Add compact styles to `styles.css`:
 
 ```css
 #support-value {
@@ -783,21 +785,21 @@ Run these commands:
 node --test tests/app.test.js
 ```
 
-Expected: semua test PASS
+Expected: all tests PASS
 
 ```bash
 Get-Content G:\SILENVERITAS\PROJECT\SR\index.html
 ```
 
-Expected: ada panel `Data Pendukung`
+Expected: the `Data Pendukung` (supporting data) panel exists
 
 Manual browser verification:
 
-1. Buka `G:/SILENVERITAS/PROJECT/SR/index.html` di browser.
-2. Pastikan tombol `Muat Ulang` mereset status ke `Memuat`.
-3. Pastikan status berubah ke `Live` saat gambar berhasil dimuat atau ke `Sumber Bermasalah` saat gagal.
-4. Ubah koneksi atau feed URL sementara untuk memicu error dan cek fallback.
-5. Verifikasi layout tetap rapi pada lebar mobile dan desktop.
+1. Open `G:/SILENVERITAS/PROJECT/SR/index.html` in a browser.
+2. Confirm that `Muat Ulang` (refresh) resets the status to `Memuat` (loading).
+3. Confirm that status becomes `Live` when the image loads or `Sumber Bermasalah` (source issue) when it fails.
+4. Temporarily change the connection or feed URL to trigger an error and inspect the fallback.
+5. Check the layout at mobile and desktop widths.
 
 - [ ] **Step 5: Checkpoint**
 
@@ -807,7 +809,7 @@ Run:
 Get-ChildItem G:\SILENVERITAS\PROJECT\SR
 ```
 
-Expected: `index.html`, `styles.css`, `app.js`, `package.json`, dan folder `tests` ada
+Expected: `index.html`, `styles.css`, `app.js`, `package.json`, and the `tests` directory exist
 
 If git is initialized later:
 
@@ -820,22 +822,22 @@ git commit -m "feat: finish live schumann resonance indonesia dashboard"
 
 ### Spec coverage
 
-- Spectrogram live dan auto-refresh: Task 4
-- Bahasa Indonesia dan tone campuran: Task 2, Task 4, Task 5
-- Data pendukung dengan fallback: Task 5
-- Visual observatorium modern dan responsif: Task 3
-- Edukasi dan harmonik referensi: Task 2
-- Error handling dan status yang jujur: Task 4 dan Task 5
+- Live spectrogram and automatic refresh: Task 4
+- Indonesian interface and mixed scientific/accessible tone: Tasks 2, 4, and 5
+- Supporting data with fallbacks: Task 5
+- Responsive observatory styling: Task 3
+- Educational content and reference harmonics: Task 2
+- Error handling and accurate status: Tasks 4 and 5
 
-Tidak ada kebutuhan utama dari spec yang belum dipetakan ke task.
+Every core requirement in the specification is mapped to a task.
 
 ### Placeholder scan
 
-Plan ini tidak memakai `TBD`, `TODO`, atau instruksi samar seperti "tambahkan error handling" tanpa contoh konkret. Semua task memuat file path, potongan kode, dan perintah verifikasi yang eksplisit.
+This plan uses no `TBD`, `TODO`, or vague instructions such as “add error handling” without a concrete example. Every task includes explicit file paths, code samples, and verification commands.
 
 ### Type consistency
 
-Nama fungsi yang dipakai konsisten di seluruh task:
+Function names are consistent across the tasks:
 
 - `buildLiveImageUrl`
 - `deriveFeedStatus`
@@ -845,4 +847,4 @@ Nama fungsi yang dipakai konsisten di seluruh task:
 - `getVisualMessage`
 - `buildSupportCardModel`
 
-Semua selector DOM yang diperkenalkan di task lanjut juga sudah didefinisikan dalam langkah implementasi terkait.
+Every DOM selector introduced in a later task is defined in its corresponding implementation step.
